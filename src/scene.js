@@ -111,6 +111,44 @@ export function buildMazeGeometry(scene, mazeGrid) {
   walls.instanceColor.needsUpdate = true;
   scene.add(walls);
 
+  // 通路上的小装饰 — 随机散布小花和石子
+  const flowerColors = [0xff69b4, 0xffb6c1, 0xffd700, 0xff6347, 0xda70d6];
+  const pebbleColors = [0x999999, 0xaaaaaa, 0x888888];
+
+  for (let z = 0; z < height; z++) {
+    for (let x = 0; x < width; x++) {
+      if (mazeGrid[z][x] === 0 && Math.random() < 0.12) {
+        const isFlower = Math.random() < 0.6;
+        if (isFlower) {
+          const flowerGeo = new THREE.SphereGeometry(0.08, 6, 6);
+          const color = flowerColors[Math.floor(Math.random() * flowerColors.length)];
+          const flowerMat = new THREE.MeshStandardMaterial({ color });
+          const flower = new THREE.Mesh(flowerGeo, flowerMat);
+          flower.position.set(
+            x * CELL_SIZE + (Math.random() - 0.5) * 1.2,
+            0.08,
+            z * CELL_SIZE + (Math.random() - 0.5) * 1.2
+          );
+          flower.userData.isMaze = true;
+          scene.add(flower);
+        } else {
+          const pebbleGeo = new THREE.SphereGeometry(0.06, 4, 4);
+          const color = pebbleColors[Math.floor(Math.random() * pebbleColors.length)];
+          const pebbleMat = new THREE.MeshStandardMaterial({ color, roughness: 1.0 });
+          const pebble = new THREE.Mesh(pebbleGeo, pebbleMat);
+          pebble.position.set(
+            x * CELL_SIZE + (Math.random() - 0.5) * 1.4,
+            0.04,
+            z * CELL_SIZE + (Math.random() - 0.5) * 1.4
+          );
+          pebble.scale.set(1, 0.5, 1);
+          pebble.userData.isMaze = true;
+          scene.add(pebble);
+        }
+      }
+    }
+  }
+
   return { ground, walls, cellSize: CELL_SIZE };
 }
 
