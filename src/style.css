@@ -36,3 +36,141 @@ html, body {
 #ui-overlay > * {
   pointer-events: auto;
 }
+
+/* Menu */
+.menu-screen, .win-screen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.menu-card, .win-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 40px 48px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  max-width: 420px;
+  width: 90%;
+}
+
+.menu-title {
+  font-size: 32px;
+  color: #2d5a1e;
+  margin-bottom: 8px;
+}
+
+.menu-subtitle {
+  color: #666;
+  margin-bottom: 32px;
+  font-size: 14px;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  font-family: inherit;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-easy { background: #81c784; color: #1b5e20; }
+.btn-medium { background: #ffb74d; color: #e65100; }
+.btn-hard { background: #e57373; color: #b71c1c; }
+.btn-play-again { background: #81c784; color: #1b5e20; }
+.btn-menu { background: #e0e0e0; color: #333; }
+.btn-small { padding: 8px 16px; font-size: 13px; }
+.btn-restart { background: rgba(255,255,255,0.85); color: #333; }
+
+.menu-hint {
+  color: #999;
+  font-size: 12px;
+}
+
+/* HUD */
+.hud {
+  position: absolute;
+  top: 16px; left: 16px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  z-index: 5;
+}
+
+.hud-item {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+}
+
+.hud-label {
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.hud-value {
+  font-size: 22px;
+  font-weight: bold;
+  color: #2d5a1e;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Win screen */
+.win-title {
+  font-size: 28px;
+  color: #2d5a1e;
+  margin-bottom: 24px;
+}
+
+.win-stats {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.win-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.win-stat-label {
+  font-size: 12px;
+  color: #888;
+}
+
+.win-stat-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+}
