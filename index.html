@@ -3,14 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D 花园迷宫</title>
+  <title>3D 花园迷宫 | Enchanted Garden Maze</title>
+  
+  <!-- Google Fonts - 独特字体组合 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
+  <!-- 自定义光标 -->
+  <div id="custom-cursor"></div>
+  <div id="cursor-trail"></div>
+  
+  <!-- 粒子背景容器 -->
+  <div id="particles-container"></div>
+  
   <div id="app">
     <canvas id="maze-canvas"></canvas>
     <div id="ui-overlay"></div>
   </div>
+  
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
